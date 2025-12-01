@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwissrbh3wv6x"]
+
+[ext_resource type="Script" uid="uid://djllcarvqbgwf" path="res://scripts/GunComponent.gd" id="1_mu2va"]
+
+[node name="GunComponent" type="Node2D"]
+script = ExtResource("1_mu2va")
+shoot_wait_time = 1.0

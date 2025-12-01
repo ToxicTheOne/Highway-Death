@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmkio74q465dk"]
+
+[ext_resource type="PackedScene" uid="uid://d1ujno6ukb8g6" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cgc80krcmoc84" path="res://scripts/game_manager.gd" id="2_0wfyh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(11.576061, 57.960846)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_o5qli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Borders" type="Node" parent="."]
+
+[node name="border1" type="StaticBody2D" parent="Borders"]
+position = Vector2(934, 139.00002)
+rotation = 1.5718303
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/border1"]
+position = Vector2(33.016052, -39.514587)
+scale = Vector2(28.840916, 32.763195)
+shape = SubResource("RectangleShape2D_0wfyh")
+debug_color = Color(0.989088, 0, 0.29989755, 0.41960785)
+
+[node name="border2" type="StaticBody2D" parent="Borders"]
+position = Vector2(966, 906)
+rotation = 1.5718303
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/border2"]
+scale = Vector2(28.840916, 32.763206)
+shape = SubResource("RectangleShape2D_0wfyh")
+debug_color = Color(0.989088, 0, 0.29989755, 0.41960785)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 618.0872
+offset_top = -35.999996
+offset_right = 658.0872
+offset_bottom = 4.000004
+rotation = 1.5707964
+scale = Vector2(31.036598, 1.1521784)
+texture = SubResource("CanvasTexture_o5qli")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 1364.0872
+offset_top = -79.0
+offset_right = 1404.0872
+offset_bottom = -39.0
+rotation = 1.5707964
+scale = Vector2(31.036598, 1.1521784)
+texture = SubResource("CanvasTexture_o5qli")
+
+[node name="Player" parent="." instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
+position = Vector2(948, 533)
+
+[node name="GameManager" type="Node2D" parent="."]
+script = ExtResource("2_0wfyh")
+
+[node name="Areaswitch1" type="Area2D" parent="GameManager"]
+position = Vector2(596, 538)
+collision_layer = 3
+collision_mask = 3
+
+[node name="switchcollision1" type="CollisionShape2D" parent="GameManager/Areaswitch1"]
+scale = Vector2(2.0701993, -20.591822)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Areaswitch2" type="Area2D" parent="GameManager"]
+position = Vector2(1341, 534)
+collision_layer = 3
+collision_mask = 3
+
+[node name="switchcollision2" type="CollisionShape2D" parent="GameManager/Areaswitch2"]
+scale = Vector2(2.478, -20.592)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[connection signal="area_entered" from="GameManager/Areaswitch1" to="GameManager" method="_on_areaswitch_1_area_entered"]
+[connection signal="area_entered" from="GameManager/Areaswitch2" to="GameManager" method="_on_areaswitch_2_area_entered"]
